@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluffy — Bio</title>
+  <meta name="description" content="Hi! I'm Fluffy — drawing, design, and learning programming.">
+  <meta name="theme-color" content="#7f686c">
+  <meta property="og:title" content="Fluffy">
+  <meta property="og:description" content="Drawing · Design · Coding ✨">
+  <meta property="og:type" content="profile">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background decorative layers -->
+  <div class="bg-backdrop" aria-hidden="true"></div>
+  <div class="bg-bunny-layer" id="bunnyLayer" aria-hidden="true">
+    <img src="assets/bunny-bg.gif" alt="" class="bg-bunny-img" id="bunnyImg">
+  </div>
+  <div class="bg-tint" aria-hidden="true"></div>
+  <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Top-left audio toggle -->
+  <button
+    class="corner-btn audio-btn"
+    id="audioToggle"
+    type="button"
+    aria-label="Toggle ambient music"
+    aria-pressed="false"
+    title="Sound"
+  >
+    <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      <line x1="3" y1="3" x2="21" y2="21" stroke="#ff4d5a" stroke-width="2.4"></line>
+    </svg>
+    <svg class="icon-playing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+      <path class="wave wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path class="wave wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+  </button>
+
+  <!-- Top-right language switcher -->
+  <div class="lang-switch" role="group" aria-label="Language switcher">
+    <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+    <button type="button" class="lang-btn" data-lang="ru">RU</button>
+  </div>
+
+  <!-- Background music track -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Main centered content -->
+  <main class="page-shell">
+    <header class="hero-header reveal" style="--delay: 0ms;">
+      <h1 class="hero-title" id="heroTitle">Fluffy</h1>
+    </header>
+
+    <section class="card profile-card reveal" id="profileCard" style="--delay: 80ms;" aria-label="Profile card">
+      <div class="card-glare" aria-hidden="true"></div>
+
+      <div class="profile-top">
+        <button type="button" class="avatar-wrap" id="avatarBtn" aria-label="Boop Fluffy">
+          <img src="assets/avatar.jpg" alt="Fluffy avatar" class="avatar-img" id="avatarImg">
+        </button>
+
+        <div class="identity">
+          <div class="name-row">
+            <h2 class="display-name" id="displayName">Fluffy</h2>
+            <span class="role-badge" id="roleBadge">DEV</span>
+          </div>
+          <p class="tagline" id="tagline">Drawing · Design · Coding ✨</p>
+        </div>
+      </div>
+
+      <p class="bio-text" id="bioText">
+        Hi! I'm a young furry femboy who is into drawing and design, and I'm currently learning programming.
+      </p>
+
+      <dl class="info-list" id="infoList"></dl>
+    </section>
+
+    <div class="view-counter reveal" id="viewCounterWrap" style="--delay: 150ms;" title="Profile views">
+      <svg class="view-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+      <span id="viewCount">49</span>
+    </div>
+
+    <section class="card gallery-card reveal" id="galleryCard" style="--delay: 210ms;" aria-label="Photo gallery">
+      <div class="gallery-viewport" id="galleryViewport">
+        <div class="gallery-track" id="galleryTrack"></div>
+
+        <span class="gallery-counter" id="galleryCounter">1 / 7</span>
+
+        <button type="button" class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <button type="button" class="gallery-nav gallery-next" id="galleryNext" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Choose photo"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen photo lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full photo view" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <img src="" alt="" class="lightbox-img" id="lightboxImg">
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+    <span class="lightbox-counter" id="lightboxCounter">1 / 7</span>
+  </div>
+
+  <!-- Floating right social dock -->
+  <nav class="social-dock reveal" id="socialDock" style="--delay: 260ms;" aria-label="Social links"></nav>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
